@@ -1,0 +1,17 @@
+import api from './axios'
+
+export const explainCode = (data) => api.post('/ai/explain/', data)
+export const findBugs = (data) => api.post('/ai/bugs/', data)
+export const fixBugs = (data) => api.post('/ai/fix-bugs/', data)
+export const optimizeCode = (data) => api.post('/ai/optimize/', data)
+export const generateCode = (data) => api.post('/ai/generate/', data)
+export const convertCode = (data) => api.post('/ai/convert/', data)
+export const generateComments = (data) => api.post('/ai/comments/', data)
+export const generateDocumentation = (data) => api.post('/ai/documentation/', data)
+export const generateTestCases = (data) => api.post('/ai/test-cases/', data)
+export const generateSQLQuery = (data) => api.post('/ai/sql/', data)
+export const explainError = (data) => api.post('/ai/explain-error/', data)
+export const detectSecurityIssues = (data) => api.post('/ai/security/', data)
+export const getCodeQualityScore = (data) => api.post('/ai/quality/', data)
+export const getComplexityAnalysis = (data) => api.post('/ai/complexity/', data)
+export const aiCodeReview = (data) => api.post('/ai/review/', data)

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: ai-codex
+    runtime: python
+    buildCommand: ./build.sh
+    startCommand: cd backend && gunicorn aicode_platform.wsgi:application
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: DB_ENGINE
+        value: "django.db.backends.mysql"
+      - key: DB_NAME
+        value: "defaultdb"
+      - key: DB_USER
+        value: "avnadmin"
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_HOST
+        value: "mysql-107cf616-poonghuzhaliselvan-1d4e.b.aivencloud.com"
+      - key: DB_PORT
+        value: "10447"
+      - key: GROQ_API_KEY
+        sync: false
+    healthCheckPath: /admin/
