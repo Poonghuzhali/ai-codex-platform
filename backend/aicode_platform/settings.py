@@ -10,15 +10,7 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-dev-key-change-in-pro
 
 DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
-_allowed = os.environ.get('ALLOWED_HOSTS', '*').split(',')
-ALLOWED_HOSTS = [h.strip() for h in _allowed if h.strip()]
-if not DEBUG:
-    import socket
-    try:
-        _hostname = socket.gethostname()
-        ALLOWED_HOSTS += [f'{_hostname}.pythonanywhere.com', f'{_hostname}.onrender.com', 'localhost']
-    except Exception:
-        ALLOWED_HOSTS += ['localhost']
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -72,32 +64,10 @@ WSGI_APPLICATION = 'aicode_platform.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': os.environ.get('DB_ENGINE', 'django.db.backends.sqlite3'),
-        'NAME': os.environ.get('DB_NAME', str(BASE_DIR / 'db.sqlite3')),
-        'USER': os.environ.get('DB_USER', ''),
-        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-        'HOST': os.environ.get('DB_HOST', ''),
-        'PORT': os.environ.get('DB_PORT', ''),
-        'OPTIONS': {},
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
-import dj_database_url
-_db_url = os.environ.get('DATABASE_URL', '')
-if _db_url:
-    DATABASES['default'] = dj_database_url.parse(_db_url, conn_max_age=600, ssl_require=True)
-elif os.environ.get('DB_ENGINE', '').startswith('django.db.backends.postgresql'):
-    DATABASES['default']['OPTIONS'] = {}
-elif os.environ.get('DB_ENGINE', 'django.db.backends.mysql') == 'django.db.backends.mysql':
-    _db_ssl_ca = os.environ.get('DB_SSL_CA', '')
-    _ssl_opts = {'check_hostname': False, 'verify_mode': 0}
-    if _db_ssl_ca:
-        _ssl_opts['ca'] = _db_ssl_ca
-    DATABASES['default']['OPTIONS'] = {
-        'charset': 'utf8mb4',
-        'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        'ssl': _ssl_opts,
-    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
