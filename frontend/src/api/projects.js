@@ -19,3 +19,5 @@ export const uploadFile = (projectId, file) => {
 }
 export const getVersions = (projectId) => api.get(`/workspace/projects/${projectId}/versions/`)
 export const saveVersion = (projectId, data) => api.post(`/workspace/projects/${projectId}/versions/`, data)
+export const getVersionDiff = (projectId, version1Id, version2Id) =>
+  api.get(`/workspace/projects/${projectId}/versions/diff/`, { params: { version1: version1Id, version2: version2Id } })

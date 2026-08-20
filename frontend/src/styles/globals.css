@@ -1475,6 +1475,10 @@ a:hover {
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+.modal--lg {
+  max-width: 700px;
+}
+
 .modal__header {
   display: flex;
   align-items: center;
@@ -1953,6 +1957,120 @@ a:hover {
 .version-item__date {
   font-size: 12px;
   color: var(--text-muted);
+}
+
+.version-item {
+  cursor: pointer;
+  transition: background var(--transition);
+  padding-left: 8px;
+  padding-right: 8px;
+  border-radius: var(--radius-sm);
+}
+
+.version-item:hover {
+  background: var(--bg-secondary);
+}
+
+.version-item--selected {
+  background: rgba(88, 166, 255, 0.08);
+  border-color: var(--accent-blue);
+}
+
+.version-item__checkbox {
+  accent-color: var(--accent-blue);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.version-diff-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 10px;
+}
+
+.version-diff-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.version-diff {
+  margin-top: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.version-diff__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.version-diff__stats {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.version-diff__added {
+  color: #3fb950;
+}
+
+.version-diff__removed {
+  color: #f85149;
+}
+
+.version-diff__content {
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.version-diff__line {
+  display: flex;
+  gap: 10px;
+  padding: 2px 14px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.version-diff__line--added {
+  background: rgba(63, 185, 80, 0.1);
+  color: #3fb950;
+}
+
+.version-diff__line--removed {
+  background: rgba(248, 81, 73, 0.1);
+  color: #f85149;
+}
+
+.version-diff__prefix {
+  font-weight: 700;
+  user-select: none;
+  width: 12px;
+  text-align: center;
+}
+
+.version-diff__empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 20px;
+  font-size: 13px;
 }
 
 /* ===== RESPONSIVE ===== */

@@ -109,4 +109,376 @@
   .ai-panel {
     width: 280px;
   }
+  .collab-panel {
+    width: 280px;
+  }
+}
+
+.collab-panel {
+  width: 320px;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.collab-panel__tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.collab-panel__tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.collab-panel__tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+}
+
+.collab-panel__tab--active {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+}
+
+.collab-panel .ai-panel {
+  width: 100%;
+  border-left: none;
+}
+
+.collab-panel .ai-panel__header {
+  display: none;
+}
+
+/* ===== SHARE MODAL ===== */
+.share-form {
+  margin-bottom: 16px;
+}
+
+.share-form__row {
+  display: flex;
+  gap: 8px;
+}
+
+.share-form__row .form-input {
+  flex: 1;
+}
+
+.share-form__row .form-select {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.share-link {
+  margin-bottom: 16px;
+}
+
+.share-members {
+  border-top: 1px solid var(--border-light);
+  padding-top: 12px;
+}
+
+.share-members__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.share-members__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.share-members__item:last-child {
+  border-bottom: none;
+}
+
+.share-members__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.share-members__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.share-members__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.share-members__email {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-members__badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.share-members__badge--owner {
+  background: rgba(188, 140, 255, 0.15);
+  color: #bc8cff;
+}
+
+.share-members__badge--admin {
+  background: rgba(248, 81, 73, 0.15);
+  color: #f85149;
+}
+
+.share-members__badge--editor {
+  background: rgba(88, 166, 255, 0.15);
+  color: #58a6ff;
+}
+
+.share-members__badge--viewer {
+  background: rgba(139, 148, 158, 0.15);
+  color: #8b949e;
+}
+
+/* ===== COMMENTS ===== */
+.collab-comments {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.collab-comments__form {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.collab-comments__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+}
+
+.collab-comment {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.collab-comment:last-child {
+  border-bottom: none;
+}
+
+.collab-comment__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--accent-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.collab-comment__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.collab-comment__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.collab-comment__author {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.collab-comment__time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.collab-comment__delete {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  opacity: 0;
+  transition: all var(--transition);
+}
+
+.collab-comment:hover .collab-comment__delete {
+  opacity: 1;
+}
+
+.collab-comment__delete:hover {
+  color: #f85149;
+}
+
+.collab-comment__text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ===== REVIEWS ===== */
+.collab-reviews {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.collab-reviews__form {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.collab-reviews__form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.collab-reviews__form-actions .form-select {
+  flex: 1;
+}
+
+.collab-reviews__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+}
+
+.collab-review {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+}
+
+.collab-review--approved {
+  border-left: 3px solid #3fb950;
+}
+
+.collab-review--changes_requested {
+  border-left: 3px solid #d29922;
+}
+
+.collab-review--pending {
+  border-left: 3px solid #58a6ff;
+}
+
+.collab-review__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.collab-review__author {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.collab-review__status {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.collab-review__status--approved {
+  background: rgba(63, 185, 80, 0.15);
+  color: #3fb950;
+}
+
+.collab-review__status--changes_requested {
+  background: rgba(210, 153, 34, 0.15);
+  color: #d29922;
+}
+
+.collab-review__status--pending {
+  background: rgba(88, 166, 255, 0.15);
+  color: #58a6ff;
+}
+
+.collab-review__content {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0 0 6px;
+}
+
+.collab-review__time {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.collab-review__actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
 }

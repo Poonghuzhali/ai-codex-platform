@@ -127,6 +127,11 @@
   color: var(--text-muted);
 }
 
+.pw__sidebar-actions {
+  display: flex;
+  gap: 4px;
+}
+
 .pw__sidebar-btn {
   display: flex;
   align-items: center;
@@ -144,6 +149,11 @@
 .pw__sidebar-btn:hover {
   background: var(--bg-tertiary);
   color: var(--text-primary);
+}
+
+.pw__sidebar-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .pw__new-file {
